@@ -17,6 +17,8 @@ type Mission = {
   shadow: string;
   accent: string;
   href?: string;
+  action?: string;
+  preview?: { src: string; alt: string };
 };
 
 const MISSIONS: Mission[] = [
@@ -35,7 +37,8 @@ const MISSIONS: Mission[] = [
     ],
     shadow: "shadow-[10px_10px_0_#ffe600]",
     accent: "#ffe600",
-    href: `${GITHUB}/SnapHarbor`,
+    href: `${GITHUB}/SnapHarbor/releases/tag/v1.0.0`,
+    action: "DOWNLOAD FOR WINDOWS",
   },
   {
     id: "CASE-02",
@@ -52,7 +55,8 @@ const MISSIONS: Mission[] = [
     ],
     shadow: "shadow-[10px_10px_0_#ff2e7e]",
     accent: "#ff2e7e",
-    href: `${GITHUB}/rapid-response-dronemapper`,
+    href: "https://github.com/naren214/rapid-response-dronemapper",
+    action: "VIEW TEAM PROJECT",
   },
   {
     id: "CASE-03",
@@ -69,6 +73,52 @@ const MISSIONS: Mission[] = [
     ],
     shadow: "shadow-[10px_10px_0_#ff7a18]",
     accent: "#ff7a18",
+  },
+  {
+    id: "BOOT",
+    year: "2026",
+    title: "EEVEELUTION BOOT",
+    role: "UEFI — RUST",
+    logo: "code",
+    desc: "An animated UEFI selector for Linux and Windows. The preview and QEMU paths let you try the interface before touching your boot setup.",
+    tags: ["RUST", "UEFI", "QEMU"],
+    stats: [{ value: "x86-64", label: "UEFI TARGET" }],
+    shadow: "shadow-[10px_10px_0_#2be8ff]",
+    accent: "#2be8ff",
+    href: `${GITHUB}/eeveelution-boot/releases/tag/v0.1.0`,
+    action: "VIEW RELEASE",
+    preview: {
+      src: "https://raw.githubusercontent.com/DR-WRITES-ALOT/eeveelution-boot/v0.1.0/docs/demo.gif",
+      alt: "Animated desktop preview of the two boot choices",
+    },
+  },
+  {
+    id: "WALLPAPER",
+    year: "2026",
+    title: "YASB WALLPAPER GALLERY",
+    role: "WINDOWS — WINDHAWK",
+    logo: "code",
+    desc: "A Windows 11 wallpaper gallery. Live previews help you choose an image before the circular reveal applies it.",
+    tags: ["C++", "WINDHAWK", "WINDOWS"],
+    stats: [{ value: "11", label: "WINDOWS" }],
+    shadow: "shadow-[10px_10px_0_#ffe600]",
+    accent: "#ffe600",
+    href: `${GITHUB}/yasb-wallpaper-gallery#install-with-windhawk`,
+    action: "VIEW INSTALL GUIDE",
+  },
+  {
+    id: "FLOW",
+    year: "2026",
+    title: "FLOW",
+    role: "WEB — TRANSIT SIMULATION",
+    logo: "code",
+    desc: "A deterministic transit demo that lets you inject a delay and compare a fallback itinerary. Seeded runs make the same disruption reproducible.",
+    tags: ["NEXT.JS", "TYPESCRIPT", "PRISMA"],
+    stats: [{ value: "DEMO", label: "SEEDED SCENARIOS" }],
+    shadow: "shadow-[10px_10px_0_#ff2e7e]",
+    accent: "#ff2e7e",
+    href: `${GITHUB}/FLOW#try-a-disruption-and-recovery`,
+    action: "TRY THE WALKTHROUGH",
   },
   {
     id: "CASE-04",
@@ -176,6 +226,14 @@ export default function Projects() {
                     ))}
                   </div>
 
+                  {m.preview && (
+                    <img
+                      src={m.preview.src}
+                      alt={m.preview.alt}
+                      loading="lazy"
+                      className="mt-6 w-full rounded border border-white/20"
+                    />
+                  )}
                   <div className="mt-6">
                     {m.href ? (
                       <a
@@ -185,7 +243,7 @@ export default function Projects() {
                         data-hover
                         className="btn-comic bg-void text-volt text-lg px-5 py-2"
                       >
-                        VIEW ON GITHUB ↗
+                        {m.action ?? "VIEW ON GITHUB"} ↗
                       </a>
                     ) : (
                       <a
